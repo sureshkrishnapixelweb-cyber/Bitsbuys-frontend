@@ -2149,6 +2149,30 @@ body.loginbanner.daymode {
   }
 }
 
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .hover-dropdown-wrapper:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 991px) {
+  .hover-dropdown-wrapper .dropdown-menu {
+    display: none !important;
+  }
+
+  .hover-dropdown-wrapper .dropdown.show>.dropdown-menu {
+    display: block !important;
+  }
+
+  .mbheader .dropdown-menu {
+    display: none !important;
+  }
+
+  .mbheader .dropdown.show>.dropdown-menu {
+    display: block !important;
+  }
+}
+
 @media (max-width: 991px) {
   .home-page .headermenu .headbg .navbar-nav .nav-item .nav-link {
     padding: 9px 0px;
@@ -2810,6 +2834,11 @@ body.loginbanner.daymode {
 }
 
 @media (max-width: 600px) {
+  .headermenu .headbg .navbar-nav .btn {
+    max-width: 100%;
+    font-size: 13px !important;
+  }
+
   .banner-section h1 {
     font-size: 24px;
     line-height: 36px;

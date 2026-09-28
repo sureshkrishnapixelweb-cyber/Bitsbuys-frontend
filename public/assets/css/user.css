@@ -6891,6 +6891,18 @@ input[readonly] {
   align-items: center;
   gap: 20px;
 }
+.new-flex-depo{
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+}
+.leftsidetabbg .new-flex-depo p > span{
+  width: auto;
+}
+.new-flex-depo .d-flex{
+  align-items: center;
+  justify-content: space-between;
+}
 
 /*media css start*/
 
@@ -9626,6 +9638,9 @@ input[readonly] {
 }
 
 @media (max-width: 600px) {
+  .new-flex-depo .d-flex .t-black{
+    font-size: 14px !important;  
+  }
   .mo-connect button {
     font-size: 14px !important;
   }
@@ -9930,6 +9945,9 @@ input[readonly] {
     padding: 5px 13px !important;
   }
 
+  .new-flex-depo .d-flex{
+    flex-direction: column;
+  }
   .balanceshowt h5 {
     text-align: left !important;
     font-size: 15px;
@@ -10771,6 +10789,9 @@ input[readonly] {
     line-height: 23px;
     padding-bottom: 13px !important;
     font-size: 14px;
+  }
+  .new-flex-depo p{
+    padding-bottom: 0px !important;
   }
 
   .ruleslist li {

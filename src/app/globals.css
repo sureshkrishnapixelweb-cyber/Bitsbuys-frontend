@@ -18,9 +18,10 @@
 			padding-bottom: 300px;
 			/* margin-top: 44px; */
 		}
-		body.maintenance{
-            margin-top: 44px;
-        }
+
+		body.maintenance {
+			margin-top: 44px;
+		}
 
 		body.daymode {
 			background: #fff;
@@ -708,10 +709,12 @@
 			transition: all 0.4s;
 		}
 
-		.borderbtn:is(:hover, :focus, :active) {
+		.borderbtn:is(:hover, :focus, :active),
+		:not(.btn-check)+.btn:active {
 			color: #fff;
 			border-color: #006553 !important;
 			background: #006553;
+			box-shadow: none !important;
 		}
 
 		.btn-sm {
@@ -1959,6 +1962,20 @@
 		.alert.alert-dismissible .btn-close {
 			filter: inherit;
 			opacity: 1;
+		}
+
+		.alert-btn-section.alert.alert-dismissible .btn-close {
+			filter: invert(1);
+		}
+
+		.daymode .alert-btn-section.alert.alert-dismissible .btn-close {
+			filter: invert(21%) sepia(99%) saturate(7482%) hue-rotate(357deg) brightness(93%) contrast(119%);
+		}
+
+		.daymode .alert-btn-section.alert-danger {
+			color: #ff3f4c;
+			background: #ffbac457;
+			border: 1px solid #ff6171;
 		}
 
 		/*animation css start*/
@@ -3817,7 +3834,32 @@
 			border: none;
 		}
 
+		.new-alert-cus {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 10px;
+			color: #fbc424;
+			background: #ff9e0742;
+			border: 1px solid #ffeb3b38;
+			border-radius: 10px;
+			margin: 10px;
+		}
 
+		.new-alert-cus div {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.new-alert-cus div p {
+			font-size: 12px;
+			color: #fbc424;
+		}
+
+		.new-alert-cus .fa-xmark {
+			cursor: pointer;
+		}
 
 		/* .daymode .offer-section {
 			background-image: none;
@@ -4231,6 +4273,9 @@
 		}
 
 		@media (max-width:767px) {
+			.coming-soon-text h2 {
+				font-size: 24px !important;
+			}
 
 			.home-page .footerbox .col-sm-12 .text-end,
 			.footer-span {
@@ -5039,4 +5084,376 @@
 			display: none !important;
 		}
 
-		
+		.coming-soon-vector {
+			position: relative;
+			width: 100px;
+			height: 100px;
+			margin: 0 auto;
+			margin-bottom: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+
+		/* =========================================
+   Glow - Infinite Pulse
+========================================= */
+
+		.vector-glow {
+			position: absolute;
+
+			width: 75px;
+			height: 75px;
+
+			border-radius: 50%;
+
+			background: rgba(0, 168, 143, 0.13);
+
+			filter: blur(20px);
+
+			animation: vectorGlowPulse 2.5s ease-in-out infinite;
+		}
+
+
+		/* =========================================
+   Main Circle
+========================================= */
+
+		.vector-circle {
+			position: relative;
+
+			z-index: 2;
+
+			width: 70px;
+			height: 70px;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			border-radius: 50%;
+
+			background:
+				radial-gradient(circle at 30% 25%,
+					rgba(0, 184, 156, 0.18),
+					rgba(4, 22, 22, 0.95));
+
+			border: 1px solid rgba(0, 184, 156, 0.28);
+
+			box-shadow:
+				0 0 0 8px rgba(0, 168, 143, 0.035),
+				0 0 30px rgba(0, 168, 143, 0.13);
+
+			animation: vectorCircleFloat 3s ease-in-out infinite;
+		}
+
+
+		/* =========================================
+   Rocket
+========================================= */
+
+		.vector-icon {
+			display: inline-block;
+
+			font-size: 31px;
+
+			line-height: 1;
+
+			transform-origin: center;
+
+			animation: rocketFloat 2.2s ease-in-out infinite;
+		}
+
+
+		/* =========================================
+   Decorative Dots
+========================================= */
+
+		.vector-dot {
+			position: absolute;
+
+			display: block;
+
+			border-radius: 50%;
+
+			z-index: 3;
+		}
+
+
+		/* Gold Dot */
+
+		.dot-one {
+			width: 6px;
+			height: 6px;
+
+			top: 10px;
+			left: 15px;
+
+			background: #c89b3c;
+
+			box-shadow:
+				0 0 8px rgba(200, 155, 60, 0.5);
+
+			animation: dotOneAnimation 2.8s ease-in-out infinite;
+		}
+
+
+		/* Green Dot */
+
+		.dot-two {
+			width: 5px;
+			height: 5px;
+
+			top: 25px;
+			right: 12px;
+
+			background: #00b89c;
+
+			box-shadow:
+				0 0 8px rgba(0, 184, 156, 0.5);
+
+			animation: dotTwoAnimation 3.2s ease-in-out infinite;
+		}
+
+
+		/* Gold Dot */
+
+		.dot-three {
+			width: 5px;
+			height: 5px;
+
+			bottom: 13px;
+			right: 19px;
+
+			background: #c89b3c;
+
+			box-shadow:
+				0 0 8px rgba(200, 155, 60, 0.4);
+
+			animation: dotThreeAnimation 2.5s ease-in-out infinite;
+		}
+
+
+		/* =========================================
+   Glow Pulse
+========================================= */
+
+		@keyframes vectorGlowPulse {
+
+			0%,
+			100% {
+				transform: scale(0.85);
+
+				opacity: 0.45;
+			}
+
+			50% {
+				transform: scale(1.15);
+
+				opacity: 0.9;
+			}
+		}
+
+
+		/* =========================================
+   Circle Floating
+========================================= */
+
+		@keyframes vectorCircleFloat {
+
+			0%,
+			100% {
+				transform: translateY(0);
+			}
+
+			50% {
+				transform: translateY(-5px);
+			}
+		}
+
+
+		/* =========================================
+   Rocket Floating + Slight Rotation
+========================================= */
+
+		@keyframes rocketFloat {
+
+			0%,
+			100% {
+				transform: translateY(2px) rotate(-2deg);
+			}
+
+			25% {
+				transform: translateY(-3px) rotate(1deg);
+			}
+
+			50% {
+				transform: translateY(-6px) rotate(2deg);
+			}
+
+			75% {
+				transform: translateY(-2px) rotate(-1deg);
+			}
+		}
+
+
+		/* =========================================
+   Dot 1 Animation
+========================================= */
+
+		@keyframes dotOneAnimation {
+
+			0%,
+			100% {
+				transform: translate(0, 0) scale(1);
+
+				opacity: 0.6;
+			}
+
+			50% {
+				transform: translate(-4px, -5px) scale(1.35);
+
+				opacity: 1;
+			}
+		}
+
+
+		/* =========================================
+   Dot 2 Animation
+========================================= */
+
+		@keyframes dotTwoAnimation {
+
+			0%,
+			100% {
+				transform: translate(0, 0) scale(1);
+
+				opacity: 0.6;
+			}
+
+			50% {
+				transform: translate(5px, -4px) scale(1.3);
+
+				opacity: 1;
+			}
+		}
+
+
+		/* =========================================
+   Dot 3 Animation
+========================================= */
+
+		@keyframes dotThreeAnimation {
+
+			0%,
+			100% {
+				transform: translate(0, 0) scale(1);
+
+				opacity: 0.6;
+			}
+
+			50% {
+				transform: translate(4px, 5px) scale(1.3);
+
+				opacity: 1;
+			}
+		}
+
+
+		/* =========================================
+   Accessibility
+========================================= */
+
+		@media (prefers-reduced-motion: reduce) {
+
+			.vector-glow,
+			.vector-circle,
+			.vector-icon,
+			.vector-dot {
+				animation: none;
+			}
+		}
+
+		.coming-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 7px;
+			padding: 6px 12px;
+			margin-bottom: 11px;
+			border-radius: 30px;
+			background: rgba(0, 168, 143, 0.08);
+			border: 1px solid rgba(0, 184, 156, 0.20);
+			color: #00c4a6;
+			font-size: 9px;
+			font-weight: 700;
+			letter-spacing: 1.4px;
+			line-height: 1;
+		}
+
+		.badge-dot {
+			width: 5px;
+			height: 5px;
+
+			border-radius: 50%;
+
+			background: #00c4a6;
+
+			box-shadow:
+				0 0 7px rgba(0, 196, 166, 0.7);
+		}
+
+		.coming-soon-text h2 {
+			color: #ffffff;
+			font-size: 27px;
+			line-height: 32px;
+			font-weight: 600;
+			letter-spacing: -0.7px;
+		}
+
+		.coming-soon-text h2 span {
+			color: #00b89c;
+		}
+
+		.margin-call-badge {
+			letter-spacing: .3px;
+			text-transform: uppercase;
+			cursor: pointer;
+			border-radius: 20px;
+			align-items: center;
+			gap: 4px;
+			width: fit-content;
+			padding: 4px 10px;
+			font-size: 12px;
+			font-weight: 600;
+			transition: transform .15s;
+			animation: 1.8s infinite margin-call-pulse;
+			display: inline-flex;
+			box-shadow: 0 0 #ff4d4f80;
+			background: linear-gradient(135deg, #ff4d4f, #cf1322) !important;
+			min-width: auto !important;
+			padding: 5px !important;
+		}
+
+		.margin-call-badge:hover {
+			transform: scale(1.05);
+		}
+
+		.margin-call-badge i {
+			font-size: 10px;
+		}
+
+		@keyframes margin-call-pulse {
+			0% {
+				box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.55);
+			}
+
+			70% {
+				box-shadow: 0 0 0 6px rgba(255, 77, 79, 0);
+			}
+
+			100% {
+				box-shadow: 0 0 0 0 rgba(255, 77, 79, 0);
+			}
+		}
