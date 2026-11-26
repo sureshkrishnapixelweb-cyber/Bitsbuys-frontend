@@ -120,6 +120,30 @@ body.innerpagebg.daymode .custom-navbar .navbg::before,
   padding: 3px 20px;
 }
 
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .hover-dropdown-wrapper:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 991px) {
+  .hover-dropdown-wrapper .dropdown-menu {
+    display: none !important;
+  }
+
+  .hover-dropdown-wrapper .dropdown.show>.dropdown-menu {
+    display: block !important;
+  }
+
+  .mbheader .dropdown-menu {
+    display: none !important;
+  }
+
+  .mbheader .dropdown.show>.dropdown-menu {
+    display: block !important;
+  }
+}
+
 /* nav links */
 
 .custom-navbar .nav-link {

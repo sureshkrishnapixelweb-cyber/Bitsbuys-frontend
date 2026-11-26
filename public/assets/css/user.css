@@ -2305,6 +2305,46 @@ option {
   position: relative;
 }
 
+.orderbook-ratio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.orderbook-ratio__label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.orderbook-ratio__label--buy {
+  color: #69bd91;
+}
+
+.orderbook-ratio__label--sell {
+  color: #e25362;
+}
+
+.orderbook-ratio__bar {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 6px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.orderbook-ratio__fill--buy {
+  background: #69bd91;
+}
+
+.orderbook-ratio__fill--sell {
+  background: #e25362;
+}
+
 .walletassets {
   grid-area: walletassets;
 }
@@ -6891,18 +6931,6 @@ input[readonly] {
   align-items: center;
   gap: 20px;
 }
-.new-flex-depo{
-  display: flex !important;
-  flex-direction: column;
-  gap: 10px;
-}
-.leftsidetabbg .new-flex-depo p > span{
-  width: auto;
-}
-.new-flex-depo .d-flex{
-  align-items: center;
-  justify-content: space-between;
-}
 
 /*media css start*/
 
@@ -9638,9 +9666,6 @@ input[readonly] {
 }
 
 @media (max-width: 600px) {
-  .new-flex-depo .d-flex .t-black{
-    font-size: 14px !important;  
-  }
   .mo-connect button {
     font-size: 14px !important;
   }
@@ -9945,9 +9970,6 @@ input[readonly] {
     padding: 5px 13px !important;
   }
 
-  .new-flex-depo .d-flex{
-    flex-direction: column;
-  }
   .balanceshowt h5 {
     text-align: left !important;
     font-size: 15px;
@@ -10789,9 +10811,6 @@ input[readonly] {
     line-height: 23px;
     padding-bottom: 13px !important;
     font-size: 14px;
-  }
-  .new-flex-depo p{
-    padding-bottom: 0px !important;
   }
 
   .ruleslist li {
